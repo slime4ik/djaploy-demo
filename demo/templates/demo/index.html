@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>djaploy-demo</title>
+  <link rel="stylesheet" href="{% static 'demo/style.css' %}">
+</head>
+<body>
+  <main>
+    <h1>djaploy-demo</h1>
+    <p class="lead">
+      Django-проект, развёрнутый через <a href="https://djaploy.dev">djaploy</a>.
+      HTTPS, статика, база и админка — всё уже работает.
+    </p>
+
+    <dl>
+      <div>
+        <dt>Посещений этой страницы</dt>
+        <dd>{{ visits }}</dd>
+        <p>число из базы — миграции прошли, SQLite живёт в volume</p>
+      </div>
+      <div>
+        <dt>Время на сервере</dt>
+        <dd>{{ now|date:"d.m.Y H:i:s" }}</dd>
+        <p>страница рендерится Django, не статикой</p>
+      </div>
+      <div>
+        <dt>DEBUG</dt>
+        <dd>{{ debug }}</dd>
+        <p>в проде djaploy сам выставляет DEBUG=False</p>
+      </div>
+      <div>
+        <dt>Контейнер</dt>
+        <dd>{{ host }}</dd>
+        <p>hostname Docker-контейнера, в котором крутится gunicorn</p>
+      </div>
+    </dl>
+
+    <p class="foot">
+      Стили этой страницы отдаёт Caddy из <code>/static/</code> —
+      значит collectstatic и раздача статики тоже работают.
+      Исходники: <a href="https://github.com/slime4ik/djaploy-demo">github.com/slime4ik/djaploy-demo</a>
+    </p>
+  </main>
+</body>
+</html>

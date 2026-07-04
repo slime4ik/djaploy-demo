@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2
+    expose:
+      - "8000"
+    env_file: .env
+    volumes:
+      - static_volume:/app/static
+      - media_volume:/app/media
+      - sqlite_data:/app/data
+
+volumes:
+  static_volume:
+  media_volume:
+  sqlite_data:
