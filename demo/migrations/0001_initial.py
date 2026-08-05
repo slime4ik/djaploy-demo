@@ -12,11 +12,11 @@ class Migration(migrations.Migration):
             name='Counter',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('visits', models.PositiveIntegerField(default=0, verbose_name='посещений')),
+                ('visits', models.PositiveIntegerField(default=0, verbose_name='visits')),
             ],
             options={
-                'verbose_name': 'счётчик',
-                'verbose_name_plural': 'счётчики',
+                'verbose_name': 'counter',
+                'verbose_name_plural': 'counters',
             },
         ),
     ]

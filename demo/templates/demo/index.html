@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,37 +10,37 @@
   <main>
     <h1>djaploy-demo</h1>
     <p class="lead">
-      Django-проект, развёрнутый через <a href="https://djaploy.dev">djaploy</a>.
-      HTTPS, статика, база и админка — всё уже работает.
+      A Django project deployed with <a href="https://djaploy.dev">djaploy</a>.
+      HTTPS, static files, the database and the admin — all working already.
     </p>
 
     <dl>
       <div>
-        <dt>Посещений этой страницы</dt>
+        <dt>Visits to this page</dt>
         <dd>{{ visits }}</dd>
-        <p>число из базы — миграции прошли, SQLite живёт в volume</p>
+        <p>a number from the database: migrations ran, SQLite lives in a volume</p>
       </div>
       <div>
-        <dt>Время на сервере</dt>
-        <dd>{{ now|date:"d.m.Y H:i:s" }}</dd>
-        <p>страница рендерится Django, не статикой</p>
+        <dt>Server time</dt>
+        <dd>{{ now|date:"Y-m-d H:i:s" }}</dd>
+        <p>this page is rendered by Django, not served as static</p>
       </div>
       <div>
         <dt>DEBUG</dt>
         <dd>{{ debug }}</dd>
-        <p>в проде djaploy сам выставляет DEBUG=False</p>
+        <p>in production djaploy sets DEBUG=False for you</p>
       </div>
       <div>
-        <dt>Контейнер</dt>
+        <dt>Container</dt>
         <dd>{{ host }}</dd>
-        <p>hostname Docker-контейнера, в котором крутится gunicorn</p>
+        <p>hostname of the Docker container running gunicorn</p>
       </div>
     </dl>
 
     <p class="foot">
-      Стили этой страницы отдаёт Caddy из <code>/static/</code> —
-      значит collectstatic и раздача статики тоже работают.
-      Исходники: <a href="https://github.com/slime4ik/djaploy-demo">github.com/slime4ik/djaploy-demo</a>
+      This page's styles are served by Caddy from <code>/static/</code>,
+      which means collectstatic and static serving work too.
+      Source: <a href="https://github.com/slime4ik/djaploy-demo">github.com/slime4ik/djaploy-demo</a>
     </p>
   </main>
 </body>

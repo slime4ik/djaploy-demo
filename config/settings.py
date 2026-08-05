@@ -3,12 +3,12 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# для демо есть дефолт; в своём проекте задай SECRET_KEY в .env
+# the demo ships a default; in your own project set SECRET_KEY in .env
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-demo-only-key')
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-# djaploy при деплое сам пишет ALLOWED_HOSTS и CSRF_TRUSTED_ORIGINS в .env
+# on deploy djaploy writes ALLOWED_HOSTS and CSRF_TRUSTED_ORIGINS into .env itself
 ALLOWED_HOSTS = [h for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o]
 
@@ -58,13 +58,13 @@ DATABASES = {
     }
 }
 
-LANGUAGE_CODE = 'ru'
-TIME_ZONE = 'Europe/Moscow'
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# STATIC_ROOT/MEDIA_ROOT в контейнере задаются через ENV (см. Dockerfile) —
-# это те же пути, что смонтированы в volumes и раздаются Caddy
+# STATIC_ROOT/MEDIA_ROOT inside the container are set via ENV (see Dockerfile) —
+# the same paths mounted as volumes and served by Caddy
 STATIC_URL = '/static/'
 STATIC_ROOT = os.environ.get('STATIC_ROOT', BASE_DIR / 'staticfiles')
 MEDIA_URL = '/media/'
